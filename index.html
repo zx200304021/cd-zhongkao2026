@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<title>成都中考志愿规划 · 2026</title>
+<style>
+  :root{
+    --ink:#1f1d18; --ink2:#56544d; --ink3:#8a887f;
+    --line:#e7e4da; --line2:#d3d0c5;
+    --paper:#faf8f2; --card:#ffffff;
+    --brand:#534ab7; --brandbg:#eeedfe; --brandtx:#26215c;
+    --warn-bg:#faeeda; --warn-tx:#633806;
+    --danger-bg:#fcebeb; --danger-tx:#791f1f;
+    --chong:#854f0b; --wen:#0f6e56; --bao:#185fa5;
+    --radius:14px; --radius-sm:9px; --maxw:600px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.7; font-size:16px; -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 16px 40px;}
+
+  header{padding:24px 0 12px;}
+  .kicker{font-size:12px; letter-spacing:1.5px; color:var(--brand); font-weight:600;}
+  h1{font-size:24px; font-weight:700; margin:6px 0 4px; letter-spacing:-0.3px;}
+  .sub{font-size:13px; color:var(--ink2);}
+
+  .disclaimer{background:var(--warn-bg); color:var(--warn-tx); border-radius:var(--radius-sm); padding:11px 13px; font-size:12.5px; line-height:1.6; margin:14px 0 6px;}
+
+  .step-label{font-size:13px; color:var(--ink2); font-weight:600; margin:22px 0 9px;}
+  .step-label .n{display:inline-flex; align-items:center; justify-content:center; width:19px; height:19px; border-radius:50%; background:var(--brand); color:#fff; font-size:11px; font-weight:700; margin-right:7px; vertical-align:middle;}
+
+  .reg-grid{display:grid; grid-template-columns:1fr 1fr; gap:9px;}
+  .reg-btn{appearance:none; border:1.5px solid var(--line2); background:var(--card); border-radius:var(--radius-sm); padding:13px 10px; cursor:pointer; font-family:inherit; font-size:14px; font-weight:600; color:var(--ink); text-align:center; line-height:1.3; transition:.15s;}
+  .reg-btn small{display:block; font-size:11px; font-weight:400; color:var(--ink3); margin-top:3px;}
+  .reg-btn.active{border-color:var(--brand); background:var(--brandbg); color:var(--brandtx);}
+  .reg-btn.active small{color:var(--brand);}
+
+  .score-row{display:flex; align-items:center; gap:13px; margin-bottom:8px;}
+  input[type=range]{flex:1; -webkit-appearance:none; appearance:none; height:5px; background:var(--line2); border-radius:5px; outline:none;}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; appearance:none; width:24px; height:24px; border-radius:50%; background:var(--brand); cursor:pointer; border:3px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.2);}
+  input[type=range]::-moz-range-thumb{width:24px; height:24px; border-radius:50%; background:var(--brand); cursor:pointer; border:3px solid #fff;}
+  input[type=number]{width:80px; text-align:center; font-family:inherit; font-size:18px; font-weight:700; color:var(--ink); border:1.5px solid var(--line2); border-radius:var(--radius-sm); padding:7px 4px; outline:none; background:var(--card);}
+  input[type=number]:focus{border-color:var(--brand);}
+
+  .band-tag{font-size:13px; min-height:22px; margin-bottom:4px;}
+  .band-tag .pill{padding:2px 11px; border-radius:var(--radius-sm); font-weight:600; font-size:13px;}
+  .band-tag .range{color:var(--ink3); margin-left:6px;}
+
+  .plan{border-radius:var(--radius); padding:14px 16px; margin-top:4px;}
+  .plan h3{font-size:14.5px; font-weight:700; margin:0 0 6px;}
+  .plan p{font-size:13px; line-height:1.7; margin:0; opacity:.95;}
+  .plan .note{font-size:12px; margin-top:9px; padding-top:9px; border-top:1px solid rgba(0,0,0,.1);}
+
+  .sec-head{display:flex; align-items:baseline; gap:8px; margin:16px 0 7px;}
+  .sec-head .t{font-size:15px; font-weight:700;}
+  .sec-head .meta{font-size:11px; color:var(--ink3);}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:11px 13px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:9px; cursor:pointer; transition:.12s;}
+  .card:active{transform:scale(.99); border-color:var(--line2);}
+  .card .name{font-size:14.5px; font-weight:600; display:flex; align-items:center; gap:5px;}
+  .card .name .arrow{color:var(--brand); font-size:14px; font-weight:700;}
+  .tags{display:flex; gap:5px; flex-wrap:wrap; align-items:center; margin-top:3px;}
+  .tag{font-size:10px; padding:1px 7px; border-radius:6px; font-weight:500;}
+  .tag.brand{background:var(--brandbg); color:var(--brandtx);}
+  .tag.area{background:#f1efe8; color:var(--ink2);}
+  .tag.minb{background:#fbeaf0; color:#993556;}
+  .tag.voc{background:#e1f5ee; color:#0f6e56;}
+  .tag.mix{background:#faeeda; color:#854f0b;}
+  .desc{font-size:11.5px; color:var(--ink3); margin-top:3px;}
+  .score-cell{text-align:right; flex-shrink:0;}
+  .score-cell .big{font-size:19px; font-weight:700; line-height:1.1;}
+  .score-cell .diff{font-size:10px; color:var(--ink3);}
+
+  .cta{display:block; width:100%; margin-top:16px; padding:14px; background:var(--brand); color:#fff; border:none; border-radius:var(--radius); font-family:inherit; font-size:15px; font-weight:600; cursor:pointer; text-align:center; text-decoration:none;}
+  .cta:active{transform:scale(.99);}
+  .cta.ghost{background:transparent; color:var(--brand); border:1.5px solid var(--brand);}
+
+  .foot{font-size:11px; color:var(--ink3); line-height:1.6; margin-top:18px;}
+  .foot a{color:var(--brand);}
+  .empty{text-align:center; padding:24px; color:var(--ink3); font-size:13px;}
+
+  details.about{margin-top:14px; border:1px solid var(--line); border-radius:var(--radius-sm); padding:0 13px; background:var(--card);}
+  details.about summary{font-size:13px; font-weight:600; padding:11px 0; cursor:pointer; color:var(--ink2); list-style:none;}
+  details.about summary::-webkit-details-marker{display:none;}
+  details.about summary::before{content:"＋"; margin-right:8px; color:var(--brand); font-weight:700;}
+  details.about[open] summary::before{content:"－";}
+  details.about .body{font-size:12.5px; color:var(--ink2); line-height:1.7; padding:0 0 13px;}
+
+  /* 详情页 */
+  #detail{display:none;}
+  .back-bar{position:sticky; top:0; background:var(--paper); padding:14px 0 10px; z-index:5; margin:0 -16px; padding-left:16px; padding-right:16px;}
+  .back-btn{appearance:none; border:none; background:none; font-family:inherit; font-size:15px; color:var(--brand); font-weight:600; cursor:pointer; padding:0;}
+  .d-name{font-size:23px; font-weight:700; margin:2px 0 6px; letter-spacing:-0.3px; line-height:1.3;}
+  .d-tagline{font-size:13px; color:var(--brand); font-weight:600; margin-bottom:10px;}
+  .d-tags{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;}
+  .d-tags .tag{font-size:11px; padding:2px 9px;}
+  .d-scoreband{display:flex; gap:8px; margin-bottom:14px;}
+  .d-yr{flex:1; text-align:center; background:var(--card); border:1px solid var(--line); border-radius:var(--radius-sm); padding:9px 4px;}
+  .d-yr .y{font-size:11px; color:var(--ink3);}
+  .d-yr .s{font-size:19px; font-weight:700; margin-top:2px;}
+  .d-note{font-size:11.5px; color:var(--ink3); margin:-4px 0 16px; line-height:1.6;}
+
+  .d-dim{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:13px 15px; margin-bottom:10px;}
+  .d-dim .dh{font-size:13px; font-weight:700; color:var(--brandtx); margin:0 0 7px; display:flex; align-items:center; gap:7px;}
+  .d-dim .dh .ic{width:22px; height:22px; border-radius:6px; background:var(--brandbg); display:inline-flex; align-items:center; justify-content:center; font-size:13px;}
+  .d-dim .dc{font-size:13.5px; line-height:1.75; color:var(--ink2);}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="home">
+  <header>
+    <div class="kicker">成都市中考 · 2026 · 全市户籍</div>
+    <h1>成都中考志愿规划</h1>
+    <div class="sub">选户籍 → 输分数 → 看能填哪些学校 + 每校深度详情。满分到300分都有路。</div>
+  </header>
+
+  <div class="disclaimer">
+    ⚠️ 录取线为 <b>2025年实际录取数据参考</b>（部分附2024）。<b>2026年分数线须于6月底出分后由成都市教育考试院公布</b>，最终以官方为准。填报看位次比看分数准。
+  </div>
+
+  <div class="step-label"><span class="n">1</span>考生户籍</div>
+  <div class="reg-grid">
+    <button class="reg-btn active" data-r="5+2">5+2区域户籍<small>天府新区/高新/锦江/青羊/金牛/武侯/成华</small></button>
+    <button class="reg-btn" data-r="other">非5+2户籍<small>其余16区市县 + 外地</small></button>
+  </div>
+
+  <div class="step-label"><span class="n">2</span>中考分数（含政策加分）</div>
+  <div class="score-row">
+    <input type="range" id="range" min="300" max="700" value="600" step="1">
+    <input type="number" id="num" value="600" min="200" max="710" step="1" inputmode="numeric">
+  </div>
+  <div class="band-tag" id="bandTag"></div>
+  <div id="plan"></div>
+
+  <div class="step-label"><span class="n">3</span>推荐学校（点学校名看七维度详情 →）</div>
+  <div id="results"></div>
+
+  <a class="cta" id="askLink" href="#">📋 复制一段话，去问 AI 排详细志愿</a>
+
+  <details class="about">
+    <summary>2026政策要点 & 户籍区别 & 低分段为什么也有学校</summary>
+    <div class="body">
+      <b>招生区域（2026）：</b>全市17个招生区域。<b>"5+2"区域</b>=天府新区、高新、锦江、青羊、金牛、武侯、成华，共用一个考区、统一划线；其余16区(市)县各为一个区域。<br><br>
+      <b>5+2户籍 vs 非5+2户籍：</b>5+2户籍达普高线，可填5+2所有公办普高的"统招+调剂"；非5+2户籍报5+2公办普高，只能走"调剂"或学校单列的"面向非5+2计划"（石室北湖、七中高新、树德光华/外语等约200余名）。郊县名校、面向全市的民办、中职/五年制，两类户籍都可报。<br><br>
+      <b>2026三大变化：</b>①普高扩容，全市普高计划约11.87万人、普高率首超70%，新增约14所普高；②部分公办普高指标到校比例提到55%-65%；③继续只划"普高线"和"综高线"两条线，无省重线。<br><br>
+      <b>低分段为什么有学校：</b>普高线（2025为513）只是"普通高中"门槛，不是"有没有学校上"的门槛。低于普高线，还能上综合高中（约471/488线，可参加普通高考）、职普融通班、五年制高职（拿大专文凭）、优质中职（可走职教高考升本）。300多分一样有学校、有专业、有大学路。
+    </div>
+  </details>
+
+  <div class="foot">
+    指标到校生、丘成桐少年班、航空实验班等项目班另有单独政策与招生范围，本工具不含，请咨询就读初中。<br>
+    官方查询：成都市教育考试院 cdzk.cn / cdzk.com ·「成都教育发布」公众号。五年制高职查四川省教育考试院 sceea.cn。
+  </div>
+</div>
+
+<div class="wrap" id="detail">
+  <div class="back-bar"><button class="back-btn" onclick="closeDetail()">‹ 返回列表</button></div>
+  <div id="detailBody"></div>
+  <a class="cta ghost" id="detailAsk" href="#" style="margin-bottom:30px;">📋 复制一段话，问 AI 这所学校怎么样</a>
+</div>
+
+<script>
+var SCHOOLS=[{"id":"qz_linyin","name":"成都七中（林荫校区）","area":"武侯","type":"公办","tier":1,"line25":655,"line24":643,"rank25":468,"n5":true,"tagline":"全省顶尖 · 学霸天花板","fee":"公办，按物价局标准（学费约460元/期），无住宿","addr":"武侯区林荫中街1号，地铁世纪城/华西坝周边，公交地铁均便利","philosophy":"自主性极强、'严而不死'，崇尚思辨与自学。学霸氛围浓厚，竞赛与强基文化深厚，给优秀学生很大的自由发挥空间。","academics":"全省高考第一梯队，一本率近99%+，2025年清北录取约28人级别；学科竞赛（数学、物理、信息学）全省领先，强基计划入围人数全国前列。","boarding":"林荫本部为走读、不提供住宿，作息相对宽松、强调自主管理。家在远郊需重点考虑通勤。","campus":"市中心老校区，历史底蕴厚，设施完善但占地不大；图书馆、实验室资源优质。","classes":"丘成桐少年班、创新班、英才班、理科实验班、强基计划班；面向全省招收项目班。","commute":"市中心，地铁公交方便，但本部不住校，远郊学生通勤压力较大。"},{"id":"shude_ningxia","name":"树德中学（宁夏校区）","area":"青羊","type":"公办","tier":1,"line25":649,"line24":635,"rank25":892,"n5":false,"tagline":"四七九本部 · 管理严德育强","fee":"公办收费，本部有住宿（宿舍条件较好）","addr":"青羊区宁夏街树德里4号，西一环内，交通方便","philosophy":"管理较严、德育突出，'卓尔不群'校训，重视习惯养成与全面发展，校风正、执行力强。","academics":"2025一本率约99%、清北约18人；竞赛全面开花，文理均衡，整体稳居第一梯队。","boarding":"本部高中提供住宿，宿舍条件在主城名校中较好，作息规律、管理到位。","campus":"西一环成熟城区，校园紧凑、设施齐全。","classes":"英才班、强基班、理科实验班、丘成桐少年班。","commute":"西一环、地铁公交便利。注意：择校须认准'宁夏街校区'，集团光华/外国语校区水平有差异。"},{"id":"qz_gaoxin","name":"成都七中（高新校区）","area":"高新","type":"公办","tier":1,"line25":641,"line24":629,"rank25":1697,"n5":true,"tagline":"七中系 · 住宿制新校区","fee":"公办收费，提供住宿","addr":"高新区益州大道北段，地铁可达","philosophy":"与林荫本部同一管理与教学体系，'传承七中、自主发展'，软硬件均衡，适合住校的优生。","academics":"高考成绩稳居第一梯队，与本部教研打通，一本率很高；有面向郊县的招生计划。","boarding":"住宿制，宿舍与生活设施较新，封闭/半封闭管理，作息规律。","campus":"高新区新校区，占地大、设施现代，运动场馆完善。","classes":"实验班、创新班，承接七中系优质教研资源。","commute":"高新区，地铁公交可达，住校为主，适合中远郊优生。"},{"id":"shishi_wenmiao","name":"石室中学（文庙校区）","area":"青羊","type":"公办","tier":1,"line25":640,"line24":629,"rank25":1811,"n5":false,"tagline":"两千年文脉 · 文科见长","fee":"公办收费，文庙本部无住宿","addr":"青羊区文庙前街93号，市中心","philosophy":"中国最古老官学之一，老派稳重、重基础与积累，文化底蕴深厚，文科尤其突出。","academics":"2025一本率约99%+、清北约20人；底蕴深、稳定性强，文理俱佳。","boarding":"文庙本部为走读、无住宿；北湖校区有住宿、硬件更新。","campus":"市中心文物保护单位，硬件改造受限但人文气息浓厚。","classes":"基地班、实验班。","commute":"市中心交通便利，本部不住校。想住校可考虑北湖校区。"},{"id":"shude_guanghua","name":"树德中学（光华校区）","area":"青羊","type":"公办","tier":1,"line25":638,"line24":624,"rank25":2085,"n5":true,"tagline":"四七九分校 · 住宿制","fee":"公办收费，提供住宿","addr":"青羊区日月大道东1段188号","philosophy":"与宁夏本部同管理团队，传承树德德育与管理风格，住宿制利于远郊学生专注学习。","academics":"成绩接近本部，一本率高；有面向非5+2区域招生计划，录取机会相对多一些。","boarding":"住宿制，宿舍条件好，封闭管理、作息规律。","campus":"日月大道新校区，占地大、设施新，运动场馆齐全。","classes":"实验班、创新班。","commute":"青羊西部，住校为主，适合中远郊学生。"},{"id":"shude_waiguoyu","name":"树德中学（外国语校区）","area":"锦江","type":"公办","tier":1,"line25":635,"line24":621,"rank25":2530,"n5":true,"tagline":"四七九分校 · 锦江·外语特色","fee":"公办收费，提供住宿","addr":"锦江区静康路333号","philosophy":"树德系管理，外语教学有特色，位于锦江，对本地学生通勤友好。","academics":"成绩稳定在第一梯队靠后/第二梯队靠前，有面向非5+2招生计划。","boarding":"提供住宿，管理规范、作息规律。","campus":"锦江校区，设施较新。","classes":"实验班、外语特色课程。","commute":"锦江区，本地学生通勤近，亦可住校。"},{"id":"shishi_beihu","name":"石室中学（北湖校区）","area":"成华","type":"公办","tier":1,"line25":634,"line24":622,"rank25":2697,"n5":true,"tagline":"石室系 · 住宿·硬件新","fee":"公办收费，提供住宿","addr":"成华区龙潭街道致力路9号","philosophy":"与文庙本部'同宗同源'、师资打通，'治学+育人'并重，近年上升明显，性价比高。","academics":"成绩稳步上升，一本率高；郊县班/调剂计划齐全，二志愿录取机会相对友好。","boarding":"住宿制，宿舍与硬件较新，封闭管理。","campus":"北湖生态区，占地大、环境好、设施现代。","classes":"实验班、基地班，与文庙共享教研。","commute":"成华北湖，住校为主，适合中远郊学生。"},{"id":"shishi_tianfu","name":"石室天府中学","area":"高新","type":"公办","tier":1,"line25":632,"line24":619,"rank25":3017,"n5":true,"tagline":"石室领办 · 年轻有冲劲","fee":"公办收费，提供住宿；国际部另计费","addr":"高新区益州大道中段898号","philosophy":"石室领办、与文庙北湖同源，教师平均约36.5岁、年轻有活力，'求真务实、敢为人先'。","academics":"出口有清北复浙；国际部被全球前50院校录取超50人；二志愿录取比例曾较高，是中上游学生冲优质校的热门。","boarding":"住宿制，设施新、管理规范。","campus":"高新区现代化校园，硬件优质、国际化氛围。","classes":"实验班、A-Level/日本方向国际课程。","commute":"高新区，地铁公交可达，可住校。"},{"id":"kjy_fz","name":"成都市教科院附中","area":"高新","type":"公办","tier":1,"line25":630,"line24":616,"rank25":3345,"n5":false,"tagline":"新兴黑马 · 小班精细","fee":"公办收费","addr":"高新区盛兴街","philosophy":"由市教科院指导教学，精细化、小班化管理，上升势头猛，性价比突出。","academics":"近年高考成绩上升极快，一本率持续提升，深受高新家长青睐。","boarding":"视校区安排，作息规范。","campus":"高新区，设施较新。","classes":"实验班、教科院教研支持。","commute":"高新区，交通便利。"},{"id":"csd_fz","name":"川师大附属中学","area":"锦江","type":"公办","tier":1,"line25":629,"line24":614,"rank25":3502,"n5":false,"tagline":"锦江龙头公办 · 省一级示范","fee":"公办收费","addr":"锦江区静安路5号","philosophy":"锦江区属龙头公办，省一级示范，'重德博学'，本地口碑好、生源稳定。","academics":"一本率稳定高位，区属生源优质，对锦江户籍是高性价比的稳妥选择。","boarding":"视校区安排，管理规范。","campus":"锦江静安路，设施完善。","classes":"实验班、特色课程。","commute":"锦江区，通勤近、交通方便。"},{"id":"cd_2zhong","name":"成都二中","area":"锦江","type":"公办","tier":2,"line25":626,"line24":606,"rank25":4011,"n5":false,"tagline":"老牌复办 · 锦江新势力","fee":"公办收费，2026年凤凰校区为新校","addr":"锦江区（凤凰校区为2026新增）","philosophy":"百年老校复办，区属重点资源倾斜，发展势头好。","academics":"录取线近两年快速上升（2024→2025涨约20分），生源质量提升明显。","boarding":"新校区设施新，视安排提供住宿。","campus":"凤凰校区为2026年新建，硬件现代。","classes":"实验班。","commute":"锦江区，交通便利。"},{"id":"qzyc_donghu","name":"七中育才学校（东湖校区·高中）","area":"锦江","type":"公办","tier":2,"line25":623,"line24":603,"rank25":4527,"n5":false,"tagline":"七中育才系 · 锦江优质","fee":"公办收费","addr":"锦江区东湖片区","philosophy":"七中育才教育集团成员，管理精细、校风务实，锦江区优质公办。","academics":"录取线上升快，生源好，升学成绩稳步提升。","boarding":"视校区安排。","campus":"东湖片区，设施较新。","classes":"实验班。","commute":"锦江东湖，交通方便。"},{"id":"qz_wanda","name":"成都七中万达学校","area":"金牛","type":"公办","tier":2,"line25":623,"line24":610,"rank25":null,"n5":false,"tagline":"七中领办 · 金牛龙头","fee":"公办收费，提供住宿","addr":"金牛区金科东路99号","philosophy":"七中领办的公办高完中、省一级示范，'让每个生命绽放光彩'，30余所高校生源基地。","academics":"清华、人大等高校优质生源基地；高考成绩稳步提升，有未来科学家教育特色。","boarding":"提供住宿，管理规范。","campus":"金牛区，占地较大、设施完善，有国际部。","classes":"实验班、校园足球（2025足球预备队扩招）、国际部。","commute":"金牛区，交通方便，可住校。"},{"id":"shishi_lianhe_hongwen","name":"石室联合·弘文学校","area":"青羊","type":"公办","tier":2,"line25":620,"line24":null,"rank25":5043,"n5":false,"tagline":"2025新校 · 石室系","fee":"公办收费","addr":"青羊区","philosophy":"石室系2025年新办高中，背靠石室教研资源，起点较高。","academics":"首届即录得较高分数线（统招620），生源基础好，发展可期。","boarding":"新校设施，视安排提供住宿。","campus":"青羊区新校区，硬件新。","classes":"实验班。","commute":"青羊区，交通便利。"},{"id":"shude_shiyan","name":"树德实验高中","area":"青羊","type":"公办","tier":2,"line25":613,"line24":null,"rank25":6276,"n5":false,"tagline":"2025新校 · 树德系","fee":"公办收费","addr":"青羊区","philosophy":"树德系2025年新办高中，承接树德管理与教研，受家长关注。","academics":"首届统招613，生源基础好。","boarding":"新校设施。","campus":"青羊区，硬件新。","classes":"实验班。","commute":"青羊区，交通便利。"},{"id":"uestc_sy","name":"电子科大实验中学","area":"高新","type":"公办","tier":2,"line25":602,"line24":588,"rank25":8110,"n5":false,"tagline":"高新优质 · 理工特色","fee":"公办收费，提供住宿","addr":"高新区","philosophy":"依托电子科大资源，理工科特色，校风务实。","academics":"一本率稳定，理工方向有优势，有调剂计划。","boarding":"提供住宿。","campus":"高新区，设施较好。","classes":"实验班、理工特色课程。","commute":"高新区，交通便利，可住校。"},{"id":"liewu","name":"列五中学","area":"成华","type":"公办","tier":2,"line25":601,"line24":593,"rank25":null,"n5":false,"tagline":"成华龙头 · 省级示范","fee":"公办收费","addr":"成华区双桥路敬业路6号","philosophy":"成华区老牌省级示范，办学稳定、口碑扎实。","academics":"一本率稳定，区域龙头，生源好。","boarding":"视校区安排。","campus":"成华区，设施完善。","classes":"实验班。","commute":"成华区，交通方便。"},{"id":"cd_20zhong","name":"成都二十中","area":"金牛","type":"公办","tier":2,"line25":600,"line24":592,"rank25":null,"n5":false,"tagline":"金牛老牌 · 省级示范","fee":"公办收费，提供住宿","addr":"金牛区茶店子正街友联巷5号","philosophy":"金牛区省级示范，老牌稳定公办，校风踏实。","academics":"一本率稳定，适合作为优质梯队的稳妥保底。","boarding":"提供住宿。","campus":"金牛区，设施完善。","classes":"实验班。","commute":"金牛区，地铁公交便利，可住校。"},{"id":"tiezhong","name":"成都铁中","area":"武侯","type":"公办","tier":2,"line25":598,"line24":590,"rank25":null,"n5":false,"tagline":"省级示范 · 二志愿友好","fee":"公办收费","addr":"武侯区佳灵路19号","philosophy":"武侯区省级示范，'砺志笃学'，管理稳定。","academics":"一本率稳定，二志愿录取比例曾较高，善用二志愿可增加机会。","boarding":"视校区安排。","campus":"武侯区，设施完善。","classes":"实验班；对口财贸职高职普融通班（2025）。","commute":"武侯区，交通便利。"},{"id":"yandaojie","name":"盐道街中学（本部）","area":"锦江","type":"公办","tier":3,"line25":600,"line24":593,"rank25":null,"n5":false,"tagline":"锦江区属 · 市中心便利","fee":"公办收费","addr":"锦江区盐道街20号，市中心","philosophy":"锦江区属省级示范，位于市中心，'和乐'校风，通勤极便利。","academics":"一本率稳定，近年录取线稳中有升，锦江户籍稳妥之选。","boarding":"市中心，走读为主。","campus":"市中心成熟城区，设施完善。","classes":"实验班。","commute":"市中心，地铁公交极便利。"},{"id":"shude_xiejin","name":"树德协进中学","area":"青羊","type":"公办","tier":3,"line25":589,"line24":575,"rank25":10073,"n5":false,"tagline":"树德系 · 青羊优质","fee":"公办收费","addr":"青羊区","philosophy":"树德系成员校，管理规范、校风务实。","academics":"录取线逐年上升，生源稳定。","boarding":"视校区安排。","campus":"青羊区，设施完善。","classes":"实验班。","commute":"青羊区，交通便利。"},{"id":"tianjiabing","name":"成都田家炳中学","area":"锦江","type":"公办","tier":3,"line25":585,"line24":579,"rank25":null,"n5":false,"tagline":"锦江区属 · 普高稳妥","fee":"公办收费","addr":"锦江区静安路4号","philosophy":"锦江区属普通高中，位置便利，管理规范。","academics":"升学稳定，是锦江户籍普高梯队靠后段的本地保底选择。","boarding":"走读为主。","campus":"锦江区，设施完善。","classes":"实验班。","commute":"锦江区，通勤近。"},{"id":"cd_18zhong","name":"成都十八中","area":"金牛","type":"公办","tier":3,"line25":583,"line24":577,"rank25":null,"n5":false,"tagline":"金牛 · 省级示范","fee":"公办收费","addr":"金牛区茶店子横街99号","philosophy":"金牛区省级示范，办学稳定。","academics":"一本率稳定，适合普高梯队稳妥填报。","boarding":"视校区安排。","campus":"金牛区，设施完善。","classes":"实验班。","commute":"金牛区，交通方便。"},{"id":"jiaoda_fz","name":"交大附中","area":"金牛","type":"公办","tier":3,"line25":567,"line24":545,"rank25":13244,"n5":false,"tagline":"金牛 · 上升较快","fee":"公办收费","addr":"金牛区","philosophy":"依托交大资源，管理规范，近年上升较快。","academics":"录取线两年涨幅明显（545→567），调剂线577，生源改善。","boarding":"视校区安排。","campus":"金牛区，设施完善。","classes":"实验班。","commute":"金牛区，交通便利。"},{"id":"cd_37zhong","name":"成都三十七中","area":"青羊","type":"公办","tier":4,"line25":562,"line24":550,"rank25":null,"n5":false,"tagline":"公办普高 · 贴近普高线","fee":"公办收费","addr":"青羊区","philosophy":"贴近普高线的公办普高，管理规范，是刚过普高线学生的公办兜底之一。","academics":"稳定完成普高培养，适合保底填报。","boarding":"视校区安排。","campus":"青羊区，设施完善。","classes":"普通班。","commute":"青羊区，交通便利。"},{"id":"wuhou_gz","name":"武侯高级中学","area":"武侯","type":"公办","tier":4,"line25":562,"line24":551,"rank25":null,"n5":false,"tagline":"武侯 · 公办普高","fee":"公办收费","addr":"武侯区","philosophy":"武侯区公办普高，管理稳定。","academics":"稳定完成普高培养，普高段稳妥选择。","boarding":"视校区安排。","campus":"武侯区，设施完善。","classes":"普通班。","commute":"武侯区，交通便利。"},{"id":"beierwai_fz","name":"北二外成都附中","area":"成华","type":"民办","tier":4,"line25":530,"line24":518,"rank25":null,"n5":true,"tagline":"民办普高 · 面向全市","fee":"民办，学费约2-3万/年（以当年公布为准），提供住宿","addr":"成华区蜀龙大道","philosophy":"民办普高，外语特色，面向全市招生，录取相对灵活。","academics":"完成普高培养，适合分数刚过线、想读民办普高的家庭。","boarding":"住宿制，管理规范。","campus":"成华区，设施较新。","classes":"实验班、外语/出国方向。","commute":"成华区，可住校，面向全市招生。"},{"id":"jiaxiang_jinjiang","name":"成都嘉祥外国语（锦江校区）","area":"锦江","type":"民办","tier":1,"line25":611,"line24":null,"rank25":null,"n5":true,"tagline":"顶尖民办 · 面向全省·少年班","fee":"民办，学费约3.48万/年（不含住宿伙食），费用较高","addr":"锦江区晨辉北路6号","philosophy":"成都顶尖民办，'诚、爱、勤、勇'，管理精细、生源优质，高考比肩四七九分校。","academics":"一本率很高，有丘成桐少年班（面向全省）；清北及名校录取稳定。","boarding":"住宿制，宿舍条件好，管理严格。","campus":"锦江区，校园设施优质。","classes":"丘成桐少年班、实验班、国际方向。","commute":"锦江区，面向全市/全省招生，非5+2户籍也可报。"},{"id":"chengwai","name":"成都外国语学校","area":"高新","type":"民办","tier":1,"line25":null,"line24":null,"rank25":null,"n5":true,"tagline":"顶尖民办 · 保送强·国际化","fee":"民办，学费约3.6万/年区间，费用较高，提供住宿","addr":"高新区百草路东1号","philosophy":"老牌顶尖民办，外语与保送是金字招牌，国际化程度高，'重德、博学、感恩、创新'。","academics":"一本率很高，保送清北及名校人数多，外语类保送优势突出；国际部出口优质。","boarding":"住宿制，宿舍条件好，封闭管理。","campus":"高新区，占地大、设施完善、国际化氛围浓。","classes":"保送班、理科实验班、国际部（多国方向）。","commute":"高新区，面向全市招生，住校为主。"},{"id":"shiwai","name":"成都实验外国语学校","area":"温江","type":"民办","tier":1,"line25":null,"line24":null,"rank25":null,"n5":true,"tagline":"顶尖民办 · 文科强","fee":"民办，学费约3.6万/年，费用较高，提供住宿","addr":"温江区南熏大道二段","philosophy":"老牌顶尖民办，文科见长，外语特色，管理规范、校风好。","academics":"一本率很高，文科尤其突出，保送与高考成绩稳定优秀。","boarding":"住宿制，宿舍条件好。","campus":"温江区，占地大、设施完善。","classes":"实验班、文科特色、国际部。","commute":"温江区，面向全市招生，住校为主。"},{"id":"tangwai","name":"棠湖外国语学校","area":"双流","type":"民办","tier":2,"line25":585,"line24":null,"rank25":null,"n5":true,"tagline":"优质民办 · 外语·出国","fee":"民办，学费约3.24万/年+住宿2000元/年，提供住宿","addr":"双流区临港路一段","philosophy":"双流知名民办外国语学校，外语与出国方向有特色，管理规范。","academics":"一本率较好，外语与国际方向优势明显，2025录取约585。","boarding":"住宿制，宿舍条件好。","campus":"双流区，设施完善。","classes":"实验班、国际部、出国方向。","commute":"双流区，面向全市招生，住校为主。"},{"id":"lige","name":"立格实验学校","area":"双流","type":"民办","tier":2,"line25":586,"line24":null,"rank25":null,"n5":true,"tagline":"优质民办 · 超部分公办线","fee":"民办，学费约2-3万/年（以当年公布为准），提供住宿","addr":"双流区临港路四段","philosophy":"双流优质民办，管理精细、校风务实，录取线接近优质公办。","academics":"一本率较好，2025录取约586，生源质量高。","boarding":"住宿制。","campus":"双流区，设施较新。","classes":"实验班。","commute":"双流区，面向全市招生，住校为主。"},{"id":"shuangliu_zhong","name":"双流中学（紫东校区）","area":"双流","type":"公办","tier":2,"line25":583,"line24":null,"rank25":null,"n5":true,"tagline":"国重名校 · 面向5+2有计划","fee":"公办收费，提供住宿","addr":"双流区紫东片区","philosophy":"国家级示范老牌名校，'三体教育'特色，管理规范、校风好。双流本区线500。","academics":"一本率高，郊县名校龙头；面向5+2区域有单列招生计划（名额有限）。","boarding":"住宿制，宿舍与生活设施完善，封闭管理、作息规律。","campus":"双流区，占地大、设施现代、运动场馆齐全。","classes":"实验班、强基方向。","commute":"双流区，住校为主，适合愿住校读郊县名校的5+2学生。"},{"id":"tanghu_zhong","name":"棠湖中学（双江路校区）","area":"双流","type":"公办","tier":2,"line25":570,"line24":null,"rank25":null,"n5":true,"tagline":"国重名校 · 海军航空班","fee":"公办收费，提供住宿","addr":"双流区双江路","philosophy":"双流另一所国重名校，'仁智教育'，有海军青少年航空实验班（面向全省）。","academics":"一本率高，住宿管理成熟；面向5+2有招生计划。","boarding":"住宿制，管理规范、作息严格。","campus":"双流区，设施完善。","classes":"实验班、海军青少年航空实验班。","commute":"双流区，住校为主。"},{"id":"longquan_zhong","name":"龙泉中学","area":"龙泉驿","type":"公办","tier":2,"line25":564,"line24":null,"rank25":null,"n5":true,"tagline":"国重名校 · 本区线低","fee":"公办收费，提供住宿","addr":"龙泉驿区书院街899号","philosophy":"龙泉驿龙头公办、国家级示范，管理规范。龙泉本区普高线496、本区线较低。","academics":"一本率高，本区生源质量高；面向5+2有单列计划（名额有限）。","boarding":"住宿制，封闭管理。","campus":"龙泉驿区，占地大、设施完善。","classes":"实验班。","commute":"龙泉驿区，住校为主。"},{"id":"pidu_yizhong","name":"郫都一中","area":"郫都","type":"公办","tier":2,"line25":568,"line24":null,"rank25":null,"n5":true,"tagline":"郊县龙头 · 本区线低","fee":"公办收费，提供住宿","addr":"郫都区双柏路","philosophy":"郫都区龙头公办、国家级示范，管理规范。郫都本区普高线469、门槛低。","academics":"一本率较好，本区生上线机会大；面向外区/5+2有招生计划，调剂572。","boarding":"住宿制。","campus":"郫都区，设施完善。","classes":"实验班。","commute":"郫都区，住校为主。"},{"id":"xindu_yizhong","name":"新都一中","area":"新都","type":"公办","tier":2,"line25":585,"line24":null,"rank25":null,"n5":true,"tagline":"国重名校 · 本区门槛低","fee":"公办收费，提供住宿","addr":"新都区育英路","philosophy":"新都国家级示范老牌名校，'桂湖文化'底蕴深。新都本区普高线全市较低（约390），本地生机会大。","academics":"一本率高，本地生源优质；面向5+2计划名额有限。","boarding":"住宿制，封闭管理。","campus":"新都区，占地大、设施完善。","classes":"实验班、强基方向。","commute":"新都区，住校为主。"},{"id":"qinghua_tianfu","name":"清华附中天府学校","area":"眉山","type":"民办","tier":2,"line25":null,"line24":null,"rank25":null,"n5":true,"tagline":"名校品牌 · 面向5+2有计划","fee":"民办，费用较高，提供住宿","addr":"眉山天府新区","philosophy":"清华附中品牌学校，国际化、'自强不息、厚德载物'，面向5+2区域有约40个统招计划。","academics":"新办名校品牌，教研资源好，国际方向有优势。","boarding":"住宿制，设施现代。","campus":"眉山天府新区，占地大、硬件新。","classes":"实验班、国际课程。","commute":"眉山天府新区，住校为主，面向5+2有计划。"},{"id":"zhonggao_tianfu","name":"天府新区综合高中","area":"天府新区","type":"综合","tier":5,"line25":471,"line24":null,"rank25":null,"n5":true,"avg25":524,"tagline":"综合高中 · 可参加普通高考","fee":"公办收费","addr":"天府新区","philosophy":"普职融通2.0，高一统一上普高文化课，高二起分'普通高考'与'对口高考'两条路径，一校双籍、学分互认。'给学生第二次选择机会'。","academics":"学生可参加普通高考；典型案例：职普融通班学生凭调考成绩可转入学术发展型班级、获普通高考资格。2024平均分约524（指导线471，未录满故指导线偏低）。","boarding":"视校区安排，提供住宿。","campus":"天府新区，设施较新。","classes":"学术发展型班（普通高考）、技能型班（对口高考），设三次互转机会。","commute":"天府新区，交通可达。注：综合高中显示的471多为'填报指导线'，实际平均分更高。"},{"id":"zhonggao_gaoxin","name":"高新区综合高中","area":"高新","type":"综合","tier":5,"line25":488,"line24":null,"rank25":null,"n5":true,"avg25":520,"tagline":"综合高中 · 文化+技能双轨","fee":"公办收费","addr":"高新区","philosophy":"普职融通模式，兼顾文化课与技能，保留参加普通高考的通道，'多元成才'。","academics":"可参加普通高考或对口高考；2024平均分约520（指导线偏低）。","boarding":"视校区安排。","campus":"高新区，设施较新。","classes":"普通教育路径、职业教育路径，可校内互转。","commute":"高新区，交通便利。"},{"id":"zhonggao_qingyang","name":"青羊区综合高级中学","area":"青羊","type":"综合","tier":5,"line25":488,"line24":null,"rank25":null,"n5":true,"avg25":null,"tagline":"综合高中 · 主城便利","fee":"公办收费","addr":"青羊区","philosophy":"普职融通，文化课为主、兼修技能，保留普通高考路径，位于主城、通勤便利。","academics":"可参加普通高考或对口高考，给文化课有潜力的学生第二次机会。","boarding":"视校区安排。","campus":"青羊区，设施完善。","classes":"普通/职业双路径。","commute":"青羊区，交通便利。"},{"id":"zhonggao_wuhou","name":"武侯综合高级中学","area":"武侯","type":"综合","tier":5,"line25":488,"line24":null,"rank25":null,"n5":true,"avg25":null,"tagline":"综合高中 · 双轨培养","fee":"公办收费","addr":"武侯区","philosophy":"普职融通，兼顾文化与技能，保留普通高考通道。","academics":"可参加普通高考或对口高考。","boarding":"视校区安排。","campus":"武侯区，设施完善。","classes":"普通/职业双路径。","commute":"武侯区，交通便利。"},{"id":"zhonggao_chenghua","name":"成华综合高中","area":"成华","type":"综合","tier":5,"line25":488,"line24":null,"rank25":null,"n5":true,"avg25":null,"tagline":"综合高中 · 可冲普高高考","fee":"公办收费","addr":"成华区","philosophy":"普职融通，文化课教学为主，保留参加普通高考资格。","academics":"可参加普通高考或对口高考。","boarding":"视校区安排。","campus":"成华区，设施完善。","classes":"普通/职业双路径。","commute":"成华区，交通便利。"},{"id":"zhipu_caimao_tiezhong","name":"财贸职高·职普融通班（对口成都铁中）","area":"武侯/锦江","type":"职普","tier":5,"line25":488,"line24":538,"rank25":null,"n5":true,"tagline":"5+2区2025仅存职普融通 · 80个名额","fee":"公办收费（中职标准，多免学费）","addr":"成都市财贸职业高级中学（对口普高：成都铁中）","philosophy":"2025年5+2区域唯一的职普融通班（共80个计划），依托财贸职高、对口成都铁中，资源共享、学籍互转。'文化+专业双轨、保留转普高机会'。","academics":"高一结束后通过考核可转入对口普高、注册普高学籍；保留冲普通高考的可能。2024年参考实录约538分（自媒体数据，以官方为准）。","boarding":"提供住宿，管理规范。","campus":"财贸职高校区，设施完善。","classes":"职普融通班（文化课+专业课），考核合格可转普高。","commute":"武侯/锦江，交通便利。注：5+2区职普融通近年大幅萎缩，仅此1所、名额少、占位早。"},{"id":"wunian_huli","name":"四川护理职业学院（五年制高职·护理）","area":"天府新区","type":"中职","tier":6,"line25":null,"line24":null,"rank25":null,"n5":true,"tagline":"五年制大专 · 护理/助产·就业好","fee":"公办收费（五年制，前三年中职段多免学费）","addr":"天府新区（招办028-84879035）","philosophy":"面向全市/全省招生，五年一贯制，'医者仁心'，护理为王牌专业，毕业拿全日制大专文凭。","academics":"护理、助产、康复治疗等热门专业，就业率高、对口医院资源好；五年制读完直接是大专，省去再考。","boarding":"住宿制，校园生活设施完善。","campus":"天府新区，医学实训设施齐全。","classes":"护理、助产、康复治疗、药学等五年制专业。","commute":"天府新区，住校为主。注：五年制由四川省教育考试院组织录取，需达一定中考分、第一志愿报本校。"},{"id":"wunian_tielu_weisheng","name":"成都铁路卫生学校（五年制·护理）","area":"天府新区","type":"中职","tier":6,"line25":null,"line24":null,"rank25":null,"n5":true,"tagline":"国重国示范 · 护理五年制对接川北医学院","fee":"公办收费（中职段多免学费）","addr":"天府新区","philosophy":"国家级重点、国家级示范中职，护理为国家级示范专业，'厚德、精技'，五年制对接川北医学院大专。","academics":"护理专业就业率近100%（考取护士资格后）；五年制拿大专文凭，升学就业双通道。","boarding":"住宿制，管理规范。","campus":"天府新区，医护实训设施完善。","classes":"护理（五年制对接川北医学院）、药剂、医学检验等。","commute":"天府新区，住校为主。"},{"id":"wunian_jiaotong","name":"四川交通运输职业学校（五年制·轨道交通）","area":"温江","type":"中职","tier":6,"line25":null,"line24":null,"rank25":null,"n5":true,"tagline":"五年制大专 · 轨道交通/汽车","fee":"公办收费（中职段多免学费）","addr":"温江区","philosophy":"交通运输类公办名校，'交通强国、技能报国'，轨道交通、汽车类为特色，校企合作紧密。","academics":"城市轨道交通运营管理、汽车运用与维修等热门专业，就业对口（地铁、轨道集团）；五年制拿大专文凭。","boarding":"住宿制。","campus":"温江区，实训设施完善。","classes":"城市轨道交通、汽车类、物流类五年制专业。","commute":"温江区，住校为主。"},{"id":"zhongzhi_liyi","name":"成都市礼仪职业中学","area":"武侯","type":"中职","tier":6,"line25":null,"line24":null,"rank25":null,"n5":true,"tagline":"国重国示范 · 航空/铁道/学前·升学就业双通道","fee":"公办收费（多免学费）","addr":"武侯区","philosophy":"公办国家级重点、国家级示范中职，'明礼、笃行'，专业门类全、升学就业并重。","academics":"航空服务、铁道运输、旅游、学前教育等；就业率98%+；'3+2'/'3+3'升成都职院、西南航院等；工艺美术专业中考需450分以上或语数外≥270分。","boarding":"住宿制，管理规范。","campus":"武侯区，实训设施完善。","classes":"航空、铁道、学前、工艺美术、旅游等；对口升学班+就业班。","commute":"武侯区，住校为主。可通过对口高考/单招升本科。"},{"id":"zhongzhi_huashang","name":"成都华商理工职业学校","area":"郫都","type":"中职","tier":6,"line25":null,"line24":null,"rank25":null,"n5":true,"tagline":"民办综合中职 · 高铁/航空/无人机","fee":"民办收费（以当年公布为准），提供住宿","addr":"郫都区","philosophy":"民办综合性中职，专业面广，'升学+技能'并重，校方宣传升学导向强。","academics":"运动训练、无人机、高铁、航空等专业；校方称本科上线率约70%、专科100%（宣传口径，需核实）。","boarding":"住宿制。","campus":"郫都区，实训设施较全。","classes":"高铁、航空、无人机、运动训练、升学班。","commute":"郫都区，住校为主。"},{"id":"zhongzhi_gongmao","name":"四川省工业贸易学校","area":"成华","type":"中职","tier":6,"line25":null,"line24":null,"rank25":null,"n5":true,"tagline":"省属公办国重 · 升学班/3+2","fee":"公办收费（多免学费）","addr":"成华区","philosophy":"省属公办国家级重点中职，专业稳定，开对口升学班与五年制，'工贸育人'。","academics":"开对口升学班、3+2五年制、就业班，升学就业双通道。","boarding":"住宿制。","campus":"成华区，实训设施完善。","classes":"对口升学班、3+2五年制、就业班。","commute":"成华区，住校为主。"},{"id":"zhongzhi_zhonghe","name":"成都市中和职业中学","area":"高新","type":"中职","tier":6,"line25":null,"line24":null,"rank25":null,"n5":true,"tagline":"公办国重 · 数字经济/电商","fee":"公办收费（多免学费）","addr":"高新区中和街道","philosophy":"公办国家级重点中职，紧贴产业，数字经济、直播电商、物联网等新兴专业，'产教融合'。","academics":"数字经济、直播电商、物联网等专业，就业对口；可对口升学。","boarding":"住宿制。","campus":"高新区，实训设施较新。","classes":"数字经济、电商、物联网、升学班。","commute":"高新区，住校为主。"}];
+
+(function(){
+  var PUGAO=513, ZONGGAO=488;
+
+  var bands=[
+    {min:645,max:710,name:"顶尖梯队",tx:"#26215c",bg:"#eeedfe",
+     advice:"目标四七九本部（林荫/宁夏/文庙）。8个平行志愿按官方建议「1-2冲、3-5稳、6-8保」排：第一志愿冲本部+项目班，再稳四七九分校，保底1所区属重点。重点关注指标到校（可锁定名校、免中考竞争）与丘成桐少年班/项目班（达普高线即投档）。"},
+    {min:625,max:644,name:"重点梯队",tx:"#042c53",bg:"#e6f1fb",
+     advice:"四七九分校（光华/北湖/高新/外语）、准一线（石室天府、教科院附中、川师附中、嘉祥）是主战场。冲1所本部边缘，稳2-3所分校，保底1-2所区属重点。善用石室天府等二志愿友好校。"},
+    {min:600,max:624,name:"优质梯队",tx:"#04342c",bg:"#e1f5ee",
+     advice:"区属重点和新建优质校（成都二中、七中育才东湖、七中万达、列五、二十中、电子科大实验、石室弘文、树德实验）匹配度最高。可冲1所分校边缘，主力填3-4所区属重点，务必保底1-2所省级示范。这一档学校多，8个志愿填满、拉开梯度最关键。"},
+    {min:555,max:599,name:"普高梯队",tx:"#173404",bg:"#eaf3de",
+     advice:"省级示范（盐道街、树德协进、田家炳、十八中、交大附中）和郊县名校面向5+2计划（双流、棠湖、龙泉，需住校）为主。冲1所区属重点，稳填多所省级示范，保底民办普高或公办普高。8个志愿务必填满。"},
+    {min:513,max:554,name:"线上梯队",tx:"#412402",bg:"#faeeda",
+     advice:"刚过普高线，公办普高选择有限。组合策略：1所公办普高（三十七中、武侯高中等）保底 + 民办普高（北二外等，面向全市更灵活）+ 郊县校面向5+2计划。同时强烈建议了解综合高中（保留普通高考路径）作为重要备选。"},
+    {min:488,max:512,name:"综高/职普段",tx:"#633806",bg:"#faeeda",
+     advice:"低于普高线但达综高线（约488），是关键选择段。优先：综合高中（可参加普通高考、实际平均分往往520+，性价比高）、职普融通班（2025年5+2区仅财贸职高对口铁中1所、80个名额，占位早）。两类都保留升学/转普高机会，比传统职高更有优势。征集志愿时也可填民办普高未完成计划。"},
+    {min:400,max:487,name:"五年制/中职升学段",tx:"#501313",bg:"#fcebeb",
+     advice:"主攻优质五年制高职（护理、学前、轨道交通等热门专业，毕业直接拿大专文凭，省去再考）和国家级重点中职的对口升学/3+2班。目标是走「中职→职教高考/单招→本科或大专」。建议优先选热门好就业专业 + 升学通道清晰的公办名校。"},
+    {min:0,max:399,name:"中职就业/升学段",tx:"#501313",bg:"#fcebeb",
+     advice:"选一所管理规范、升学通道清晰的公办国重/省示范中职或正规民办中职，锁定就业前景好的专业（护理、轨道交通、学前、计算机、电商等）。一样能通过职教高考/单招升大专、本科。务必带孩子实地考察学校实训条件和校风，选孩子感兴趣、能坚持的方向。"}
+  ];
+
+  var region="5+2";
+  var num=document.getElementById('num'), range=document.getElementById('range');
+  var bandTag=document.getElementById('bandTag'), planEl=document.getElementById('plan'), resultsEl=document.getElementById('results');
+  var homeEl=document.getElementById('home'), detailEl=document.getElementById('detail');
+
+  function getScore(){return parseInt(num.value)||0;}
+  function getBand(s){for(var i=0;i<bands.length;i++)if(s>=bands[i].min&&s<=bands[i].max)return bands[i];return null;}
+
+  function classify(sc,s){
+    var line=sc.line25;
+    if(line===null||line===undefined){
+      // 中职/五年制无固定线：低分段才推荐为兜底
+      if(s<=487)return{k:'bao',tx:'#185fa5'};
+      return null;
+    }
+    var diff=line-s;
+    if(diff>8)return null;
+    if(diff>0)return{k:'chong',tx:'#854f0b'};
+    if(diff>=-8)return{k:'wen',tx:'#0f6e56'};
+    return{k:'bao',tx:'#185fa5'};
+  }
+
+  function typeTag(t){
+    if(t==='民办')return '<span class="tag minb">民办</span>';
+    if(t==='综合')return '<span class="tag mix">综合高中</span>';
+    if(t==='职普')return '<span class="tag mix">职普融通</span>';
+    if(t==='中职')return '<span class="tag voc">中职/五年制</span>';
+    return '';
+  }
+
+  function render(){
+    var s=getScore(), b=getBand(s);
+    bandTag.innerHTML=b?'<span class="pill" style="background:'+b.bg+';color:'+b.tx+'">'+b.name+'</span><span class="range">'+b.min+'–'+(b.max===710?'满分':b.max)+'分</span>':'';
+    planEl.innerHTML=b?'<div class="plan" style="background:'+b.bg+'"><h3 style="color:'+b.tx+'">'+b.name+' · 志愿策略</h3><p style="color:'+b.tx+'">'+b.advice+'</p>'+
+      ((region==='other'&&s>=PUGAO)?'<div class="note" style="color:'+b.tx+'">📍 非5+2户籍：5+2公办校只能填带"面向非5+2计划"的（调剂线通常更高）；郊县名校面向全市/外区计划、面向全市的民办、中职、五年制都可正常报。建议同时研究本区名校（本区线一般低于5+2）。</div>':'')+'</div>':'';
+
+    var pool=SCHOOLS.filter(function(sc){return region==='other'?sc.n5===true:true;});
+    var buckets={chong:[],wen:[],bao:[]};
+    pool.forEach(function(sc){var c=classify(sc,s);if(!c)return;sc._tx=c.tx;buckets[c.k].push(sc);});
+    function sortFn(a,b){var la=a.line25==null?0:a.line25, lb=b.line25==null?0:b.line25; return lb-la;}
+    ['chong','wen','bao'].forEach(function(k){buckets[k].sort(sortFn);});
+
+    var html='';
+    var secs=[
+      {k:'chong',t:'冲一冲',sub:'线略高于你（≤8分）',c:'#854f0b'},
+      {k:'wen',t:'稳一稳',sub:'线与你相当',c:'#0f6e56'},
+      {k:'bao',t:'保底 / 兜底',sub:'稳妥之选',c:'#185fa5'}
+    ];
+    secs.forEach(function(sec){
+      var arr=buckets[sec.k]; if(!arr.length)return;
+      html+='<div class="sec-head"><span class="t" style="color:'+sec.c+'">'+sec.t+'</span><span class="meta">'+sec.sub+' · '+arr.length+'所</span></div>';
+      arr.forEach(function(sc){
+        var tagArea='<span class="tag area">'+sc.area+'</span>';
+        var sd=(sc.line25==null)?'<div class="big" style="color:'+sc._tx+';font-size:13px;">看专业</div>':
+          '<div class="big" style="color:'+sc._tx+'">'+sc.line25+'</div><div class="diff">'+((sc.line25-s)>0?'+':'')+(sc.line25-s)+'分</div>';
+        html+='<div class="card" onclick="openDetail(\''+sc.id+'\')"><div style="min-width:0;flex:1"><div class="name">'+sc.name+' <span class="arrow">›</span></div><div class="tags">'+tagArea+typeTag(sc.type)+'</div><div class="desc">'+(sc.tagline||'')+'</div></div><div class="score-cell">'+sd+'</div></div>';
+      });
+    });
+    if(!buckets.chong.length&&!buckets.wen.length&&!buckets.bao.length){
+      html+='<div class="empty">该分数偏高，所有学校均为保底，建议直接冲顶尖梯队。</div>';
+    }
+    resultsEl.innerHTML=html;
+  }
+
+  function dim(ic,title,content){
+    if(!content)return '';
+    return '<div class="d-dim"><div class="dh"><span class="ic">'+ic+'</span>'+title+'</div><div class="dc">'+content+'</div></div>';
+  }
+
+  window.openDetail=function(id){
+    var sc=null; for(var i=0;i<SCHOOLS.length;i++){if(SCHOOLS[i].id===id){sc=SCHOOLS[i];break;}}
+    if(!sc)return;
+    var s=getScore();
+    var tags='<span class="tag area">'+sc.area+'</span>'+typeTag(sc.type);
+
+    var scoreBand='';
+    if(sc.line25!=null){
+      scoreBand='<div class="d-scoreband">'+
+        '<div class="d-yr"><div class="y">2025录取线</div><div class="s" style="color:#534ab7">'+sc.line25+'</div></div>'+
+        (sc.line24?'<div class="d-yr"><div class="y">2024</div><div class="s">'+sc.line24+'</div></div>':'')+
+        (sc.rank25?'<div class="d-yr"><div class="y">2025位次</div><div class="s" style="font-size:15px">'+sc.rank25+'</div></div>':'')+
+        (sc.avg25?'<div class="d-yr"><div class="y">实际均分</div><div class="s">'+sc.avg25+'</div></div>':'')+
+      '</div>'+
+      '<div class="d-note">2025数据参考，2026以官方为准。'+(s?'你的分数 '+s+'，差 '+((sc.line25-s)>0?'+':'')+(sc.line25-s)+' 分。':'')+(sc.avg25?' 综合高中显示线多为"填报指导线"，实际录取均分更高。':'')+'</div>';
+    } else {
+      scoreBand='<div class="d-note" style="margin-top:0;background:#e1f5ee;padding:10px 12px;border-radius:9px;color:#0f6e56;">📌 此类按志愿和专业录取，无统一固定分数线。五年制高职由四川省教育考试院组织录取，需达一定中考分、第一志愿报本校。建议直接咨询学校招办确认当年要求。</div>';
+    }
+
+    var body='<div class="d-name">'+sc.name+'</div>'+
+      (sc.tagline?'<div class="d-tagline">'+sc.tagline+'</div>':'')+
+      '<div class="d-tags">'+tags+'</div>'+
+      scoreBand+
+      dim('🎓','办学理念与校风',sc.philosophy)+
+      dim('📈','师资与升学',sc.academics)+
+      dim('🏫','住宿与作息',sc.boarding)+
+      dim('🍽️','食堂与硬件',sc.campus)+
+      dim('⭐','特色课程与班型',sc.classes)+
+      dim('💰','收费',sc.fee)+
+      dim('📍','地理位置与通勤',sc.commute||sc.addr);
+
+    document.getElementById('detailBody').innerHTML=body;
+    document.getElementById('detailAsk').onclick=function(e){
+      e.preventDefault();
+      var txt='请详细介绍成都'+sc.name+'：办学水平、近年高考成绩（一本率/本科率/清北人数）、校风管理、住宿和作息、食堂硬件、特色班型、收费标准，以及适合什么样的学生报考。我家孩子2026中考'+(s||'(分数)')+'分，'+(region==='5+2'?'5+2户籍':'非5+2户籍')+'，帮我判断是否值得填报。';
+      copyText(txt);
+    };
+    homeEl.style.display='none'; detailEl.style.display='block'; window.scrollTo(0,0);
+  };
+  window.closeDetail=function(){detailEl.style.display='none'; homeEl.style.display='block';};
+
+  function copyText(txt){
+    var done=function(){alert('已复制，去 AI 助手（豆包/DeepSeek/Kimi/Claude）粘贴提问：\n\n'+txt);};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,function(){alert(txt);});
+    else alert(txt);
+  }
+
+  document.getElementById('askLink').addEventListener('click',function(e){
+    e.preventDefault();
+    var s=getScore();
+    var txt='我家孩子2026年成都中考'+s+'分，'+(region==='5+2'?'5+2区域户籍':'非5+2户籍')+'。请按平行志愿规则和「1-2冲、3-5稳、6-8保」建议，帮我排一份8个志愿的具体填报方案，说明每个志愿填哪所学校、为什么这样排梯度，并提醒指标到校和填报注意事项。如果分数较低，请给出综合高中/职普融通/五年制高职/优质中职的具体建议和升学路径。';
+    copyText(txt);
+  });
+
+  function syncNum(){var v=parseInt(num.value)||0; if(v>710)v=710; if(v<200)v=200; num.value=v; range.value=Math.max(300,Math.min(700,v)); render();}
+  function syncRange(){num.value=range.value; render();}
+  num.addEventListener('input',syncNum);
+  num.addEventListener('blur',syncNum);
+  range.addEventListener('input',syncRange);
+  document.querySelectorAll('.reg-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      region=btn.getAttribute('data-r');
+      document.querySelectorAll('.reg-btn').forEach(function(b){b.classList.toggle('active',b===btn);});
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
